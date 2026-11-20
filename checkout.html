@@ -185,21 +185,24 @@
 
   renderCartItems();
 
-  // --- BEGIN CHECKOUT DATA LAYER PUSH ---
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: "begin_checkout",
-    ecommerce: {
-      currency: "INR",
-      value: subtotal,
-      items: cart.map(item => ({
-        item_id: item.id,
-        item_name: item.name,
-        price: item.price,
-        quantity: 1
-      }))
-    }
-  });
+   // --- BEGIN CHECKOUT DATA LAYER PUSH ---
+  if (cart.length > 0) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "begin_checkout",
+      ecommerce: {
+        currency: "INR",
+        value: subtotal,
+        items: cart.map(item => ({
+          item_id: item.id,
+          item_name: item.name,
+          price: item.price,
+          quantity: 1
+        }))
+      }
+    });
+  }
+
 
   // --- ADD SHIPPING INFO EVENT ---
   // Fires when user finishes filling out billing/address form fields and focus leaves them
